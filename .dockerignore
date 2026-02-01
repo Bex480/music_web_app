@@ -1,0 +1,26 @@
+# Ignore Git and IDE metadata
+.git
+.gitignore
+.vscode
+.vs
+.projectile
+.dir-locals.el
+
+# Ignore local .NET build artifacts
+**/bin/
+**/obj/
+**/publish/
+
+# Ignore local Node/Angular artifacts
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Ignore Docker files that aren't needed inside the image
+.dockerignore
+docker-compose.yaml
+docker-compose.override.yml
+
+# Ignore OS junk
+.DS_Store
+Thumbs.db

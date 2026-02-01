@@ -1,0 +1,56 @@
+
+services:
+  postgres:
+    image: postgres:18.1-alpine3.23
+    container_name: music_web_app_db
+    environment:
+      POSTGRES_DB: musicwebapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demopass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d musicwebapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - musicwebapp_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: music_web_app_api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=musicwebapp;Username=postgres;Password=demopass
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - musicwebapp_network
+
+  frontend:
+    build:
+      context: ./frontend/music_web_app
+      dockerfile: Dockerfile
+    container_name: music_web_app_ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - musicwebapp_network
+
+volumes:
+  postgres_data:
+
+networks:
+  musicwebapp_network:
+    driver: bridge

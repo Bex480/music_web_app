@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusicWebApp.API", "MusicWebApp.API\MusicWebApp.API.csproj", "{CEF00597-69B4-4788-A00D-53E77B0D3DE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusicWebApp.Services", "MusicWebApp.Services\MusicWebApp.Services.csproj", "{0AC657C0-C430-4BBD-B063-F6C71EF470A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MusicWebApp.Database", "MusicWebApp.Database\MusicWebApp.Database.csproj", "{95BC21D6-499B-4E0C-BA07-83DBBBB37651}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CEF00597-69B4-4788-A00D-53E77B0D3DE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEF00597-69B4-4788-A00D-53E77B0D3DE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEF00597-69B4-4788-A00D-53E77B0D3DE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEF00597-69B4-4788-A00D-53E77B0D3DE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0AC657C0-C430-4BBD-B063-F6C71EF470A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AC657C0-C430-4BBD-B063-F6C71EF470A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AC657C0-C430-4BBD-B063-F6C71EF470A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0AC657C0-C430-4BBD-B063-F6C71EF470A5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{95BC21D6-499B-4E0C-BA07-83DBBBB37651}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95BC21D6-499B-4E0C-BA07-83DBBBB37651}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95BC21D6-499B-4E0C-BA07-83DBBBB37651}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95BC21D6-499B-4E0C-BA07-83DBBBB37651}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

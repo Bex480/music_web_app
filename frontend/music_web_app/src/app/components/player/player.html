@@ -1,0 +1,96 @@
+<div class="player-container">
+  <!-- Hidden audio element -->
+  <audio #audioPlayer></audio>
+
+  <!-- Back button -->
+  <button mat-icon-button class="back-button" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+  } @else if (currentTrack) {
+    <div class="player-content">
+      <!-- Main player section -->
+      <div class="main-player">
+        <!-- Album art -->
+        <div class="album-art-container">
+          <img
+            [src]="currentTrack.imageUrl"
+            [alt]="currentTrack.name"
+            class="album-art">
+        </div>
+
+        <!-- Track info -->
+        <div class="track-info">
+          <h1 class="track-name">{{ currentTrack.name }}</h1>
+          <h2 class="artist-name">{{ currentTrack.artistName }}</h2>
+        </div>
+
+        <!-- Player controls -->
+        <div class="player-controls">
+          <!-- Progress bar -->
+          <div class="progress-container">
+            <span class="time-label">{{ formatTime(currentTime) }}</span>
+            <input
+              type="range"
+              class="progress-bar"
+              [value]="currentTime"
+              [max]="duration"
+              (input)="seek($event)">
+            <span class="time-label">{{ formatTime(duration) }}</span>
+          </div>
+
+          <!-- Play/Pause button -->
+          <div class="control-buttons">
+            <button
+              mat-fab
+              color="primary"
+              (click)="togglePlayPause()"
+              class="play-button">
+              <mat-icon>{{ isPlaying ? 'pause' : 'play_arrow' }}</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              class="favorite-button"
+              (click)="toggleFavorite()">
+              <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+            </button>
+          </div>
+
+          <!-- Volume control -->
+          <div class="volume-control">
+            <mat-icon>volume_up</mat-icon>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              [value]="volume"
+              (input)="changeVolume($event)"
+              class="volume-slider">
+          </div>
+        </div>
+      </div>
+
+      <!-- More tracks section -->
+      <div class="similar-tracks-section">
+        <h3 class="section-title">More Like This</h3>
+        @if (moreSimilarTracks$ | async; as moreTracks) {
+          <div class="similar-tracks-list">
+            @for (track of moreTracks; track track.id) {
+              <app-track-card [track]="track"></app-track-card>
+            }
+          </div>
+        } @else {
+          <div class="loading-similar">
+            <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

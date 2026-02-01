@@ -1,0 +1,46 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <h1 class="auth-title">Register</h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" type="text" autocomplete="username">
+        @if (registerForm.get('username')?.hasError('required')) {
+          <mat-error>Username is required</mat-error>
+        }
+        @if (registerForm.get('username')?.hasError('minlength')) {
+          <mat-error>Username must be at least 3 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" autocomplete="new-password">
+        @if (registerForm.get('password')?.hasError('required')) {
+          <mat-error>Password is required</mat-error>
+        }
+        @if (registerForm.get('password')?.hasError('minlength')) {
+          <mat-error>Password must be at least 6 characters</mat-error>
+        }
+      </mat-form-field>
+
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="auth-submit"
+        [disabled]="!registerForm.valid || isLoading">
+        {{ isLoading ? 'Registering...' : 'Register' }}
+      </button>
+    </form>
+
+    <div class="auth-link">
+      Already have an account? <a routerLink="/login">Login here</a>
+    </div>
+  </mat-card>
+</div>

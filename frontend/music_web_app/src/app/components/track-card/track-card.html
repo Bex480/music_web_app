@@ -1,0 +1,22 @@
+<div class="track-card" (click)="playTrack()">
+  <img
+    [src]="track.imageUrl"
+    [alt]="track.name"
+    class="track-image">
+
+  <div class="track-info">
+    <h3 class="track-name">{{ track.name }}</h3>
+    <p class="artist-name">{{ track.artistName }}</p>
+  </div>
+
+  <div class="track-meta">
+    <span class="track-duration">{{ formatDuration(track.duration) }}</span>
+  </div>
+
+  <button
+    mat-icon-button
+    class="play-button"
+    (click)="playTrack(); $event.stopPropagation()">
+    <mat-icon>play_arrow</mat-icon>
+  </button>
+</div>

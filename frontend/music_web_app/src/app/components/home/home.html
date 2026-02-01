@@ -1,0 +1,56 @@
+<div class="home-container">
+  <mat-toolbar color="primary" class="toolbar">
+    <span class="app-title">Music Web App</span>
+    <span class="spacer"></span>
+
+    <button mat-button (click)="goToFavorites()" class="favorites-button">
+      <mat-icon>favorite</mat-icon>
+      <span>Favorites</span>
+    </button>
+
+    @if (currentUser) {
+      <span class="username">{{ currentUser.username }}</span>
+    }
+    <button mat-icon-button (click)="logout()" matTooltip="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="content">
+    <!-- Search bar -->
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-icon matPrefix>search</mat-icon>
+        <input
+          matInput
+          placeholder="Search tracks, artists, albums, genres..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchChange(searchQuery)">
+        @if (searchQuery) {
+          <button mat-icon-button matSuffix (click)="clearSearch()">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    </div>
+
+    <!-- Track list -->
+    @if (tracks$ | async; as tracks) {
+      <h2 class="section-title">
+        {{ searchQuery ? 'Search Results' : 'Latest Releases' }}
+      </h2>
+      <div class="track-list">
+        @for (track of tracks; track track.id) {
+          <app-track-card [track]="track"></app-track-card>
+        }
+      </div>
+      @if (tracks.length === 0) {
+        <p class="no-results">No tracks found. Try a different search.</p>
+      }
+    } @else {
+      <div class="loading-container">
+        <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+      </div>
+    }
+  </div>
+</div>
